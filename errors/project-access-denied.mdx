@@ -1,0 +1,42 @@
+---
+title: PROJECT_ACCESS_DENIED
+description: "No access to this project (403)"
+---
+
+| Status | Title | Retryable |
+| --- | --- | --- |
+| `403` | No access to this project | no |
+
+## What it means
+
+The caller is known but has no access to this project. `params.resource` names it.
+
+## What to do
+
+Ask a project or workspace admin to add you, or use a key created for this project.
+
+**Retry as it is?** No. Sending the same request again gives the same answer.
+
+## Params
+
+| Key |
+| --- |
+| `resource` |
+
+## Example
+
+```json
+{
+  "type": "https://docs.peaka.com/errors/project-access-denied",
+  "title": "No access to this project",
+  "status": 403,
+  "detail": "…",
+  "instance": "/api/v1/…",
+  "code": "PROJECT_ACCESS_DENIED",
+  "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "retryable": false,
+  "params": {
+    "resource": "…"
+  }
+}
+```

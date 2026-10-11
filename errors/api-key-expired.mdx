@@ -1,0 +1,42 @@
+---
+title: API_KEY_EXPIRED
+description: "API key expired (401)"
+---
+
+| Status | Title | Retryable |
+| --- | --- | --- |
+| `401` | API key expired | no |
+
+## What it means
+
+The API key is past its expiry date. `params.expiredAt` says when it expired.
+
+## What to do
+
+Create a new key, or ask an organization admin to extend this one, then retry with it.
+
+**Retry as it is?** No. Sending the same request again gives the same answer.
+
+## Params
+
+| Key |
+| --- |
+| `expiredAt` |
+
+## Example
+
+```json
+{
+  "type": "https://docs.peaka.com/errors/api-key-expired",
+  "title": "API key expired",
+  "status": 401,
+  "detail": "…",
+  "instance": "/api/v1/…",
+  "code": "API_KEY_EXPIRED",
+  "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "retryable": false,
+  "params": {
+    "expiredAt": "…"
+  }
+}
+```

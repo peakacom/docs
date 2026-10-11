@@ -1,0 +1,44 @@
+---
+title: PERMISSION_REQUIRED
+description: "Permission required (403)"
+---
+
+| Status | Title | Retryable |
+| --- | --- | --- |
+| `403` | Permission required | no |
+
+## What it means
+
+The caller can reach the resource but lacks the permission this action needs. `params.permission` names the permission and `params.resource` the resource (`project:<id>`, `workspace:<id>` …).
+
+## What to do
+
+Ask an admin for a role that includes that permission on that resource. Roles add up: any one role that grants it is enough.
+
+**Retry as it is?** No. Sending the same request again gives the same answer.
+
+## Params
+
+| Key |
+| --- |
+| `permission` |
+| `resource` |
+
+## Example
+
+```json
+{
+  "type": "https://docs.peaka.com/errors/permission-required",
+  "title": "Permission required",
+  "status": 403,
+  "detail": "…",
+  "instance": "/api/v1/…",
+  "code": "PERMISSION_REQUIRED",
+  "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "retryable": false,
+  "params": {
+    "permission": "…",
+    "resource": "…"
+  }
+}
+```

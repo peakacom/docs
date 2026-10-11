@@ -1,0 +1,33 @@
+---
+title: ROUTE_NOT_FOUND
+description: "No such endpoint (404)"
+---
+
+| Status | Title | Retryable |
+| --- | --- | --- |
+| `404` | No such endpoint | no |
+
+## What it means
+
+There is no endpoint at this path.
+
+## What to do
+
+Check the path and its version prefix against the API reference.
+
+**Retry as it is?** No. Sending the same request again gives the same answer.
+
+## Example
+
+```json
+{
+  "type": "https://docs.peaka.com/errors/route-not-found",
+  "title": "No such endpoint",
+  "status": 404,
+  "detail": "…",
+  "instance": "/api/v1/…",
+  "code": "ROUTE_NOT_FOUND",
+  "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "retryable": false
+}
+```

@@ -1,0 +1,33 @@
+---
+title: IMPERSONATION_ENDED
+description: "Impersonation ended (401)"
+---
+
+| Status | Title | Retryable |
+| --- | --- | --- |
+| `401` | Impersonation ended | no |
+
+## What it means
+
+The support session that was acting as this user has ended.
+
+## What to do
+
+Sign in as yourself again.
+
+**Retry as it is?** No. Sending the same request again gives the same answer.
+
+## Example
+
+```json
+{
+  "type": "https://docs.peaka.com/errors/impersonation-ended",
+  "title": "Impersonation ended",
+  "status": 401,
+  "detail": "…",
+  "instance": "/api/v1/…",
+  "code": "IMPERSONATION_ENDED",
+  "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "retryable": false
+}
+```

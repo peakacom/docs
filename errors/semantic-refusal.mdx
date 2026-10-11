@@ -1,0 +1,46 @@
+---
+title: SEMANTIC_REFUSAL
+description: "Explore refused (422)"
+---
+
+| Status | Title | Retryable |
+| --- | --- | --- |
+| `422` | Explore refused | no |
+
+## What it means
+
+The semantic model refused the explore request. `params` carries what it reported: `about`, `fix` and `remedy`.
+
+## What to do
+
+Follow `params.fix` or `params.remedy`, which say what to change in the model or the request.
+
+**Retry as it is?** No. Sending the same request again gives the same answer.
+
+## Params
+
+| Key |
+| --- |
+| `fix` |
+| `about` |
+| `remedy` |
+
+## Example
+
+```json
+{
+  "type": "https://docs.peaka.com/errors/semantic-refusal",
+  "title": "Explore refused",
+  "status": 422,
+  "detail": "…",
+  "instance": "/api/v1/…",
+  "code": "SEMANTIC_REFUSAL",
+  "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "retryable": false,
+  "params": {
+    "fix": "…",
+    "about": "…",
+    "remedy": "…"
+  }
+}
+```

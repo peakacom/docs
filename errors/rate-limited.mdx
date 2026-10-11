@@ -1,0 +1,42 @@
+---
+title: RATE_LIMITED
+description: "Too many requests (429)"
+---
+
+| Status | Title | Retryable |
+| --- | --- | --- |
+| `429` | Too many requests | yes |
+
+## What it means
+
+Too many requests in a short time. `retryAfter` (and the `Retry-After` header) says how many seconds to wait.
+
+## What to do
+
+Wait that long, then retry; this code is retryable. Spread requests out to avoid it.
+
+**Retry as it is?** Yes. The same request may succeed later; wait for `retryAfter` seconds when it is given.
+
+## Params
+
+| Key |
+| --- |
+| `limit` |
+
+## Example
+
+```json
+{
+  "type": "https://docs.peaka.com/errors/rate-limited",
+  "title": "Too many requests",
+  "status": 429,
+  "detail": "…",
+  "instance": "/api/v1/…",
+  "code": "RATE_LIMITED",
+  "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "retryable": true,
+  "params": {
+    "limit": "…"
+  }
+}
+```

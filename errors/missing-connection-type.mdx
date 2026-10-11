@@ -1,0 +1,33 @@
+---
+title: MISSING_CONNECTION_TYPE
+description: "Connection type required (400)"
+---
+
+| Status | Title | Retryable |
+| --- | --- | --- |
+| `400` | Connection type required | no |
+
+## What it means
+
+The request creates or updates a connection but does not say which type.
+
+## What to do
+
+Add `connectionType`, taken from the connection configuration list (`/connections/config`).
+
+**Retry as it is?** No. Sending the same request again gives the same answer.
+
+## Example
+
+```json
+{
+  "type": "https://docs.peaka.com/errors/missing-connection-type",
+  "title": "Connection type required",
+  "status": 400,
+  "detail": "…",
+  "instance": "/api/v1/…",
+  "code": "MISSING_CONNECTION_TYPE",
+  "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "retryable": false
+}
+```

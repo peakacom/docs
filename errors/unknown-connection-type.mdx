@@ -1,0 +1,44 @@
+---
+title: UNKNOWN_CONNECTION_TYPE
+description: "Unknown connection type (400)"
+---
+
+| Status | Title | Retryable |
+| --- | --- | --- |
+| `400` | Unknown connection type | no |
+
+## What it means
+
+The connection type in the request is not one Peaka has. `params.value` is what was sent; `params.suggestions` lists close matches.
+
+## What to do
+
+Use a `connectionType` from the connection configuration list (`/connections/config`).
+
+**Retry as it is?** No. Sending the same request again gives the same answer.
+
+## Params
+
+| Key |
+| --- |
+| `value` |
+| `suggestions` |
+
+## Example
+
+```json
+{
+  "type": "https://docs.peaka.com/errors/unknown-connection-type",
+  "title": "Unknown connection type",
+  "status": 400,
+  "detail": "…",
+  "instance": "/api/v1/…",
+  "code": "UNKNOWN_CONNECTION_TYPE",
+  "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "retryable": false,
+  "params": {
+    "value": "…",
+    "suggestions": "…"
+  }
+}
+```

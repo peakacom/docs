@@ -1,0 +1,33 @@
+---
+title: REQUEST_FAILED
+description: "Request could not be completed (400)"
+---
+
+| Status | Title | Retryable |
+| --- | --- | --- |
+| `400` | Request could not be completed | no |
+
+## What it means
+
+Peaka could not carry out the request, for the reason `detail` states.
+
+## What to do
+
+Read `detail`. Programs should not branch on this code: it is replaced by more specific ones over time.
+
+**Retry as it is?** No. Sending the same request again gives the same answer.
+
+## Example
+
+```json
+{
+  "type": "https://docs.peaka.com/errors/request-failed",
+  "title": "Request could not be completed",
+  "status": 400,
+  "detail": "…",
+  "instance": "/api/v1/…",
+  "code": "REQUEST_FAILED",
+  "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "retryable": false
+}
+```

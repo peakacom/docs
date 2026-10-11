@@ -1,0 +1,42 @@
+---
+title: FLOW_FAILED
+description: "Flow failed (422)"
+---
+
+| Status | Title | Retryable |
+| --- | --- | --- |
+| `422` | Flow failed | no |
+
+## What it means
+
+A flow run failed. `params.flowId` names the flow; `cause` holds what failed inside it.
+
+## What to do
+
+Open the flow's run history, fix the failing part, and run it again.
+
+**Retry as it is?** No. Sending the same request again gives the same answer.
+
+## Params
+
+| Key |
+| --- |
+| `flowId` |
+
+## Example
+
+```json
+{
+  "type": "https://docs.peaka.com/errors/flow-failed",
+  "title": "Flow failed",
+  "status": 422,
+  "detail": "…",
+  "instance": "/api/v1/…",
+  "code": "FLOW_FAILED",
+  "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "retryable": false,
+  "params": {
+    "flowId": "…"
+  }
+}
+```

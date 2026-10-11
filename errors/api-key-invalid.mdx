@@ -1,0 +1,33 @@
+---
+title: API_KEY_INVALID
+description: "API key not valid (401)"
+---
+
+| Status | Title | Retryable |
+| --- | --- | --- |
+| `401` | API key not valid | no |
+
+## What it means
+
+An API key was sent, but it is not one Peaka knows, or the `Authorization` header could not be read.
+
+## What to do
+
+Check that the whole key was copied, with no spaces or line breaks, and that it is sent as `Authorization: Bearer <key>`. A key that was deleted stays invalid; create a new one.
+
+**Retry as it is?** No. Sending the same request again gives the same answer.
+
+## Example
+
+```json
+{
+  "type": "https://docs.peaka.com/errors/api-key-invalid",
+  "title": "API key not valid",
+  "status": 401,
+  "detail": "…",
+  "instance": "/api/v1/…",
+  "code": "API_KEY_INVALID",
+  "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "retryable": false
+}
+```

@@ -1,0 +1,42 @@
+---
+title: CONFLICT
+description: "Conflict (409)"
+---
+
+| Status | Title | Retryable |
+| --- | --- | --- |
+| `409` | Conflict | no |
+
+## What it means
+
+The request conflicts with the resource's current state, for example a name that is already taken. `params.resource` names it when known.
+
+## What to do
+
+Read `detail`, change the request (another name, a fresh copy of the resource) and retry.
+
+**Retry as it is?** No. Sending the same request again gives the same answer.
+
+## Params
+
+| Key |
+| --- |
+| `resource` |
+
+## Example
+
+```json
+{
+  "type": "https://docs.peaka.com/errors/conflict",
+  "title": "Conflict",
+  "status": 409,
+  "detail": "…",
+  "instance": "/api/v1/…",
+  "code": "CONFLICT",
+  "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "retryable": false,
+  "params": {
+    "resource": "…"
+  }
+}
+```

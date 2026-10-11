@@ -1,0 +1,33 @@
+---
+title: AI_NO_SQL_GENERATED
+description: "No SQL generated (422)"
+---
+
+| Status | Title | Retryable |
+| --- | --- | --- |
+| `422` | No SQL generated | no |
+
+## What it means
+
+The AI assistant could not turn the question into SQL.
+
+## What to do
+
+Rephrase the question, naming the tables or columns you mean.
+
+**Retry as it is?** No. Sending the same request again gives the same answer.
+
+## Example
+
+```json
+{
+  "type": "https://docs.peaka.com/errors/ai-no-sql-generated",
+  "title": "No SQL generated",
+  "status": 422,
+  "detail": "…",
+  "instance": "/api/v1/…",
+  "code": "AI_NO_SQL_GENERATED",
+  "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "retryable": false
+}
+```

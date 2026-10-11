@@ -1,0 +1,42 @@
+---
+title: UNSUPPORTED_MEDIA_TYPE
+description: "Unsupported media type (415)"
+---
+
+| Status | Title | Retryable |
+| --- | --- | --- |
+| `415` | Unsupported media type | no |
+
+## What it means
+
+The body was sent in a format this endpoint does not take. `params.supported` lists the ones it does.
+
+## What to do
+
+Send the body with a supported `Content-Type`, usually `application/json`.
+
+**Retry as it is?** No. Sending the same request again gives the same answer.
+
+## Params
+
+| Key |
+| --- |
+| `supported` |
+
+## Example
+
+```json
+{
+  "type": "https://docs.peaka.com/errors/unsupported-media-type",
+  "title": "Unsupported media type",
+  "status": 415,
+  "detail": "…",
+  "instance": "/api/v1/…",
+  "code": "UNSUPPORTED_MEDIA_TYPE",
+  "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "retryable": false,
+  "params": {
+    "supported": "…"
+  }
+}
+```

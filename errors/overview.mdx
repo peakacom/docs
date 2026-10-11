@@ -1,0 +1,82 @@
+---
+title: Errors
+description: Every failure answers with the same body, and its code says what happened.
+---
+
+When a request fails, Peaka answers with an [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) problem, as
+`application/problem+json`:
+
+```json
+{
+  "type": "https://docs.peaka.com/errors/permission-required",
+  "title": "Permission required",
+  "status": 403,
+  "detail": "You need the edit_query permission on this project.",
+  "instance": "/api/v1/data/projects/pr44jTIe/queries/q1",
+  "code": "PERMISSION_REQUIRED",
+  "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "params": { "permission": "edit_query", "resource": "project:pr44jTIe" },
+  "retryable": false
+}
+```
+
+| Field | |
+| --- | --- |
+| `code` | What happened, as a stable name. **Branch on this**, never on the words. A code is never reused for another meaning. |
+| `status` | The HTTP status, repeated in the body. |
+| `title` | A short, fixed name for the code. |
+| `detail` | A sentence about this occurrence, for a person to read. Its wording may change. |
+| `instance` | The path that was requested. |
+| `traceId` | Quote it when contacting support; it finds the full record of the request. |
+| `params` | Values that belong to the code, listed on each code's page. |
+| `errors` | For `VALIDATION_FAILED`: one entry per field, with a JSON `pointer`, a `code` and a `detail`. |
+| `cause` | When another system failed (a connector, the query engine, a flow step): its `system`, `name`, `status`, `message` and, for SQL, `location`. |
+| `retryable` | Whether the same request may succeed later as it is. When `retryAfter` is given, wait that many seconds. |
+
+## Codes
+
+| Code | Status | Title |
+| --- | --- | --- |
+| [`AUTHENTICATION_REQUIRED`](/errors/authentication-required) | 401 | Authentication required |
+| [`API_KEY_INVALID`](/errors/api-key-invalid) | 401 | API key not valid |
+| [`API_KEY_EXPIRED`](/errors/api-key-expired) | 401 | API key expired |
+| [`API_KEY_INACTIVE`](/errors/api-key-inactive) | 401 | API key inactive |
+| [`SESSION_EXPIRED`](/errors/session-expired) | 401 | Session expired |
+| [`TWO_FACTOR_REQUIRED`](/errors/two-factor-required) | 401 | Two-factor authentication required |
+| [`IMPERSONATION_ENDED`](/errors/impersonation-ended) | 401 | Impersonation ended |
+| [`INVALID_CREDENTIALS`](/errors/invalid-credentials) | 401 | Invalid credentials |
+| [`PROJECT_ACCESS_DENIED`](/errors/project-access-denied) | 403 | No access to this project |
+| [`PERMISSION_REQUIRED`](/errors/permission-required) | 403 | Permission required |
+| [`OUTSIDE_KEY_SCOPE`](/errors/outside-key-scope) | 403 | Outside the API key's scope |
+| [`ACCOUNT_NOT_VERIFIED`](/errors/account-not-verified) | 403 | Email address not verified |
+| [`NOT_FOUND`](/errors/not-found) | 404 | Not found |
+| [`ROUTE_NOT_FOUND`](/errors/route-not-found) | 404 | No such endpoint |
+| [`METHOD_NOT_ALLOWED`](/errors/method-not-allowed) | 405 | Method not allowed |
+| [`NOT_ACCEPTABLE`](/errors/not-acceptable) | 406 | Not acceptable |
+| [`VALIDATION_FAILED`](/errors/validation-failed) | 400 | Invalid input |
+| [`MALFORMED_REQUEST`](/errors/malformed-request) | 400 | Malformed request |
+| [`UNSUPPORTED_MEDIA_TYPE`](/errors/unsupported-media-type) | 415 | Unsupported media type |
+| [`REQUEST_FAILED`](/errors/request-failed) | 400 | Request could not be completed |
+| [`UNKNOWN_CONNECTION_TYPE`](/errors/unknown-connection-type) | 400 | Unknown connection type |
+| [`MISSING_CONNECTION_TYPE`](/errors/missing-connection-type) | 400 | Connection type required |
+| [`CONFLICT`](/errors/conflict) | 409 | Conflict |
+| [`EMAIL_ALREADY_REGISTERED`](/errors/email-already-registered) | 409 | Email address already registered |
+| [`SEMANTIC_TABLE_CONFLICT`](/errors/semantic-table-conflict) | 409 | Semantic table conflict |
+| [`MATERIALIZED_QUERY_NOT_READY`](/errors/materialized-query-not-ready) | 409 | Materialized query not ready |
+| [`STATEMENT_NOT_SAVABLE`](/errors/statement-not-savable) | 422 | Statement cannot be saved |
+| [`STATEMENT_NEEDS_SESSION`](/errors/statement-needs-session) | 422 | Statement needs a session |
+| [`SEMANTIC_REFUSAL`](/errors/semantic-refusal) | 422 | Explore refused |
+| [`QUERY_FAILED`](/errors/query-failed) | 422 | Query failed |
+| [`TABLE_NOT_CACHEABLE`](/errors/table-not-cacheable) | 422 | Table cannot be cached |
+| [`FLOW_FAILED`](/errors/flow-failed) | 422 | Flow failed |
+| [`FLOW_STEP_FAILED`](/errors/flow-step-failed) | 422 | Flow step failed |
+| [`CACHE_FAILED`](/errors/cache-failed) | 422 | Cache run failed |
+| [`AI_NO_SQL_GENERATED`](/errors/ai-no-sql-generated) | 422 | No SQL generated |
+| [`AI_RETRY_LIMIT`](/errors/ai-retry-limit) | 422 | Retry limit reached |
+| [`LICENSE_REQUIRED`](/errors/license-required) | 402 | License required |
+| [`PLAN_LIMIT_REACHED`](/errors/plan-limit-reached) | 402 | Plan limit reached |
+| [`RATE_LIMITED`](/errors/rate-limited) | 429 | Too many requests |
+| [`CONNECTOR_FAILED`](/errors/connector-failed) | 502 | Connector failed |
+| [`UPSTREAM_UNAVAILABLE`](/errors/upstream-unavailable) | 503 | Service unavailable |
+| [`QUERY_TIMEOUT`](/errors/query-timeout) | 504 | Query timed out |
+| [`INTERNAL_ERROR`](/errors/internal-error) | 500 | Internal error |

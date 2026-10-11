@@ -1,0 +1,44 @@
+---
+title: FLOW_STEP_FAILED
+description: "Flow step failed (422)"
+---
+
+| Status | Title | Retryable |
+| --- | --- | --- |
+| `422` | Flow step failed | no |
+
+## What it means
+
+One step of a flow failed. `params.flowId` and `params.step` name them; `cause` holds the step's own error.
+
+## What to do
+
+Fix the step's input or configuration, then rerun the flow.
+
+**Retry as it is?** No. Sending the same request again gives the same answer.
+
+## Params
+
+| Key |
+| --- |
+| `flowId` |
+| `step` |
+
+## Example
+
+```json
+{
+  "type": "https://docs.peaka.com/errors/flow-step-failed",
+  "title": "Flow step failed",
+  "status": 422,
+  "detail": "…",
+  "instance": "/api/v1/…",
+  "code": "FLOW_STEP_FAILED",
+  "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "retryable": false,
+  "params": {
+    "flowId": "…",
+    "step": "…"
+  }
+}
+```

@@ -1,0 +1,42 @@
+---
+title: MATERIALIZED_QUERY_NOT_READY
+description: "Materialized query not ready (409)"
+---
+
+| Status | Title | Retryable |
+| --- | --- | --- |
+| `409` | Materialized query not ready | yes |
+
+## What it means
+
+The materialized query is still being built. `params.queryId` names it.
+
+## What to do
+
+Retry after a short wait; this code is retryable.
+
+**Retry as it is?** Yes. The same request may succeed later; wait for `retryAfter` seconds when it is given.
+
+## Params
+
+| Key |
+| --- |
+| `queryId` |
+
+## Example
+
+```json
+{
+  "type": "https://docs.peaka.com/errors/materialized-query-not-ready",
+  "title": "Materialized query not ready",
+  "status": 409,
+  "detail": "…",
+  "instance": "/api/v1/…",
+  "code": "MATERIALIZED_QUERY_NOT_READY",
+  "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "retryable": true,
+  "params": {
+    "queryId": "…"
+  }
+}
+```

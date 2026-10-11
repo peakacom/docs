@@ -1,0 +1,44 @@
+---
+title: OUTSIDE_KEY_SCOPE
+description: "Outside the API key's scope (403)"
+---
+
+| Status | Title | Retryable |
+| --- | --- | --- |
+| `403` | Outside the API key's scope | no |
+
+## What it means
+
+The API key works, but this action or resource is outside what the key was created for. `params.permission` and `params.resource` say what was needed.
+
+## What to do
+
+Use a key whose scope covers this resource, or create one with the permission it needs.
+
+**Retry as it is?** No. Sending the same request again gives the same answer.
+
+## Params
+
+| Key |
+| --- |
+| `permission` |
+| `resource` |
+
+## Example
+
+```json
+{
+  "type": "https://docs.peaka.com/errors/outside-key-scope",
+  "title": "Outside the API key's scope",
+  "status": 403,
+  "detail": "…",
+  "instance": "/api/v1/…",
+  "code": "OUTSIDE_KEY_SCOPE",
+  "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "retryable": false,
+  "params": {
+    "permission": "…",
+    "resource": "…"
+  }
+}
+```

@@ -1,0 +1,33 @@
+---
+title: STATEMENT_NEEDS_SESSION
+description: "Statement needs a session (422)"
+---
+
+| Status | Title | Retryable |
+| --- | --- | --- |
+| `422` | Statement needs a session | no |
+
+## What it means
+
+The statement depends on session state (such as `USE` or prepared statements) that a single request does not keep.
+
+## What to do
+
+Name catalogs and schemas in full, or run the statements in one session.
+
+**Retry as it is?** No. Sending the same request again gives the same answer.
+
+## Example
+
+```json
+{
+  "type": "https://docs.peaka.com/errors/statement-needs-session",
+  "title": "Statement needs a session",
+  "status": 422,
+  "detail": "…",
+  "instance": "/api/v1/…",
+  "code": "STATEMENT_NEEDS_SESSION",
+  "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "retryable": false
+}
+```

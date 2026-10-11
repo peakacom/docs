@@ -1,0 +1,33 @@
+---
+title: NOT_ACCEPTABLE
+description: "Not acceptable (406)"
+---
+
+| Status | Title | Retryable |
+| --- | --- | --- |
+| `406` | Not acceptable | no |
+
+## What it means
+
+The endpoint cannot answer in any of the formats the request's `Accept` header asks for.
+
+## What to do
+
+Send `Accept: application/json` (or leave the header out).
+
+**Retry as it is?** No. Sending the same request again gives the same answer.
+
+## Example
+
+```json
+{
+  "type": "https://docs.peaka.com/errors/not-acceptable",
+  "title": "Not acceptable",
+  "status": 406,
+  "detail": "…",
+  "instance": "/api/v1/…",
+  "code": "NOT_ACCEPTABLE",
+  "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "retryable": false
+}
+```

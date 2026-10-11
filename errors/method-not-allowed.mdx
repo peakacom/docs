@@ -1,0 +1,42 @@
+---
+title: METHOD_NOT_ALLOWED
+description: "Method not allowed (405)"
+---
+
+| Status | Title | Retryable |
+| --- | --- | --- |
+| `405` | Method not allowed | no |
+
+## What it means
+
+The endpoint exists but not for this HTTP method. `params.allowed` lists the methods it takes.
+
+## What to do
+
+Use one of the allowed methods.
+
+**Retry as it is?** No. Sending the same request again gives the same answer.
+
+## Params
+
+| Key |
+| --- |
+| `allowed` |
+
+## Example
+
+```json
+{
+  "type": "https://docs.peaka.com/errors/method-not-allowed",
+  "title": "Method not allowed",
+  "status": 405,
+  "detail": "…",
+  "instance": "/api/v1/…",
+  "code": "METHOD_NOT_ALLOWED",
+  "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "retryable": false,
+  "params": {
+    "allowed": "…"
+  }
+}
+```

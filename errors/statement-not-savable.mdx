@@ -1,0 +1,42 @@
+---
+title: STATEMENT_NOT_SAVABLE
+description: "Statement cannot be saved (422)"
+---
+
+| Status | Title | Retryable |
+| --- | --- | --- |
+| `422` | Statement cannot be saved | no |
+
+## What it means
+
+This kind of SQL statement cannot be saved as a query. `params.statement` says which kind it is.
+
+## What to do
+
+Save only `SELECT` statements; run others directly.
+
+**Retry as it is?** No. Sending the same request again gives the same answer.
+
+## Params
+
+| Key |
+| --- |
+| `statement` |
+
+## Example
+
+```json
+{
+  "type": "https://docs.peaka.com/errors/statement-not-savable",
+  "title": "Statement cannot be saved",
+  "status": 422,
+  "detail": "…",
+  "instance": "/api/v1/…",
+  "code": "STATEMENT_NOT_SAVABLE",
+  "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "retryable": false,
+  "params": {
+    "statement": "…"
+  }
+}
+```

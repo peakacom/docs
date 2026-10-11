@@ -1,0 +1,33 @@
+---
+title: CONNECTOR_FAILED
+description: "Connector failed (502)"
+---
+
+| Status | Title | Retryable |
+| --- | --- | --- |
+| `502` | Connector failed | no |
+
+## What it means
+
+The external system behind a connection answered with an error. `cause.name` names the system, and `cause.status` and `cause.message` are what it said.
+
+## What to do
+
+Check the connection's credentials and the external system's status. The cause is the external system's own answer.
+
+**Retry as it is?** No. Sending the same request again gives the same answer.
+
+## Example
+
+```json
+{
+  "type": "https://docs.peaka.com/errors/connector-failed",
+  "title": "Connector failed",
+  "status": 502,
+  "detail": "…",
+  "instance": "/api/v1/…",
+  "code": "CONNECTOR_FAILED",
+  "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "retryable": false
+}
+```

@@ -1,0 +1,42 @@
+---
+title: UPSTREAM_UNAVAILABLE
+description: "Service unavailable (503)"
+---
+
+| Status | Title | Retryable |
+| --- | --- | --- |
+| `503` | Service unavailable | yes |
+
+## What it means
+
+A Peaka service needed for this request could not be reached. `params.service` names it when known.
+
+## What to do
+
+Retry after a short wait; this code is retryable. If it persists, contact support with the `traceId`.
+
+**Retry as it is?** Yes. The same request may succeed later; wait for `retryAfter` seconds when it is given.
+
+## Params
+
+| Key |
+| --- |
+| `service` |
+
+## Example
+
+```json
+{
+  "type": "https://docs.peaka.com/errors/upstream-unavailable",
+  "title": "Service unavailable",
+  "status": 503,
+  "detail": "…",
+  "instance": "/api/v1/…",
+  "code": "UPSTREAM_UNAVAILABLE",
+  "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "retryable": true,
+  "params": {
+    "service": "…"
+  }
+}
+```

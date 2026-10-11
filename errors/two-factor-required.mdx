@@ -1,0 +1,33 @@
+---
+title: TWO_FACTOR_REQUIRED
+description: "Two-factor authentication required (401)"
+---
+
+| Status | Title | Retryable |
+| --- | --- | --- |
+| `401` | Two-factor authentication required | no |
+
+## What it means
+
+The organization requires two-factor authentication and this session has not completed it.
+
+## What to do
+
+Complete the two-factor step in Peaka Studio, then retry.
+
+**Retry as it is?** No. Sending the same request again gives the same answer.
+
+## Example
+
+```json
+{
+  "type": "https://docs.peaka.com/errors/two-factor-required",
+  "title": "Two-factor authentication required",
+  "status": 401,
+  "detail": "…",
+  "instance": "/api/v1/…",
+  "code": "TWO_FACTOR_REQUIRED",
+  "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "retryable": false
+}
+```

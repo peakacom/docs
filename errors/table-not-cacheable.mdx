@@ -1,0 +1,44 @@
+---
+title: TABLE_NOT_CACHEABLE
+description: "Table cannot be cached (422)"
+---
+
+| Status | Title | Retryable |
+| --- | --- | --- |
+| `422` | Table cannot be cached | no |
+
+## What it means
+
+This table cannot be cached. `params.table` names it and `params.reason` says why.
+
+## What to do
+
+Query it without caching, or cache a query over it instead.
+
+**Retry as it is?** No. Sending the same request again gives the same answer.
+
+## Params
+
+| Key |
+| --- |
+| `table` |
+| `reason` |
+
+## Example
+
+```json
+{
+  "type": "https://docs.peaka.com/errors/table-not-cacheable",
+  "title": "Table cannot be cached",
+  "status": 422,
+  "detail": "…",
+  "instance": "/api/v1/…",
+  "code": "TABLE_NOT_CACHEABLE",
+  "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "retryable": false,
+  "params": {
+    "table": "…",
+    "reason": "…"
+  }
+}
+```

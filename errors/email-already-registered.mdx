@@ -1,0 +1,33 @@
+---
+title: EMAIL_ALREADY_REGISTERED
+description: "Email address already registered (409)"
+---
+
+| Status | Title | Retryable |
+| --- | --- | --- |
+| `409` | Email address already registered | no |
+
+## What it means
+
+An account with this email address already exists.
+
+## What to do
+
+Sign in with it, or reset its password.
+
+**Retry as it is?** No. Sending the same request again gives the same answer.
+
+## Example
+
+```json
+{
+  "type": "https://docs.peaka.com/errors/email-already-registered",
+  "title": "Email address already registered",
+  "status": 409,
+  "detail": "…",
+  "instance": "/api/v1/…",
+  "code": "EMAIL_ALREADY_REGISTERED",
+  "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "retryable": false
+}
+```

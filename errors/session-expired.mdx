@@ -1,0 +1,33 @@
+---
+title: SESSION_EXPIRED
+description: "Session expired (401)"
+---
+
+| Status | Title | Retryable |
+| --- | --- | --- |
+| `401` | Session expired | no |
+
+## What it means
+
+The signed-in session has ended.
+
+## What to do
+
+Sign in again. Programs should use an API key rather than a session.
+
+**Retry as it is?** No. Sending the same request again gives the same answer.
+
+## Example
+
+```json
+{
+  "type": "https://docs.peaka.com/errors/session-expired",
+  "title": "Session expired",
+  "status": 401,
+  "detail": "…",
+  "instance": "/api/v1/…",
+  "code": "SESSION_EXPIRED",
+  "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "retryable": false
+}
+```

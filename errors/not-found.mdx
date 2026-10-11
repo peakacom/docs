@@ -1,0 +1,42 @@
+---
+title: NOT_FOUND
+description: "Not found (404)"
+---
+
+| Status | Title | Retryable |
+| --- | --- | --- |
+| `404` | Not found | no |
+
+## What it means
+
+The resource the request names does not exist, or the caller may not know it exists. `params.resource` names it when known.
+
+## What to do
+
+Check the id in the path. Ids are case-sensitive.
+
+**Retry as it is?** No. Sending the same request again gives the same answer.
+
+## Params
+
+| Key |
+| --- |
+| `resource` |
+
+## Example
+
+```json
+{
+  "type": "https://docs.peaka.com/errors/not-found",
+  "title": "Not found",
+  "status": 404,
+  "detail": "…",
+  "instance": "/api/v1/…",
+  "code": "NOT_FOUND",
+  "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "retryable": false,
+  "params": {
+    "resource": "…"
+  }
+}
+```

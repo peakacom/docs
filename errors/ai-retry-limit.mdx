@@ -1,0 +1,33 @@
+---
+title: AI_RETRY_LIMIT
+description: "Retry limit reached (422)"
+---
+
+| Status | Title | Retryable |
+| --- | --- | --- |
+| `422` | Retry limit reached | no |
+
+## What it means
+
+The AI assistant tried several times and could not produce a query that runs.
+
+## What to do
+
+Rephrase the question, or write the SQL yourself.
+
+**Retry as it is?** No. Sending the same request again gives the same answer.
+
+## Example
+
+```json
+{
+  "type": "https://docs.peaka.com/errors/ai-retry-limit",
+  "title": "Retry limit reached",
+  "status": 422,
+  "detail": "…",
+  "instance": "/api/v1/…",
+  "code": "AI_RETRY_LIMIT",
+  "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "retryable": false
+}
+```

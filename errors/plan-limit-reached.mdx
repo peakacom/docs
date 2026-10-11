@@ -1,0 +1,44 @@
+---
+title: PLAN_LIMIT_REACHED
+description: "Plan limit reached (402)"
+---
+
+| Status | Title | Retryable |
+| --- | --- | --- |
+| `402` | Plan limit reached | no |
+
+## What it means
+
+The organization has used all of a plan limit. `params.limit` is the limit and `params.used` what is used.
+
+## What to do
+
+Free some capacity, or upgrade the plan.
+
+**Retry as it is?** No. Sending the same request again gives the same answer.
+
+## Params
+
+| Key |
+| --- |
+| `limit` |
+| `used` |
+
+## Example
+
+```json
+{
+  "type": "https://docs.peaka.com/errors/plan-limit-reached",
+  "title": "Plan limit reached",
+  "status": 402,
+  "detail": "…",
+  "instance": "/api/v1/…",
+  "code": "PLAN_LIMIT_REACHED",
+  "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "retryable": false,
+  "params": {
+    "limit": "…",
+    "used": "…"
+  }
+}
+```

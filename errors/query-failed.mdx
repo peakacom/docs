@@ -1,0 +1,33 @@
+---
+title: QUERY_FAILED
+description: "Query failed (422)"
+---
+
+| Status | Title | Retryable |
+| --- | --- | --- |
+| `422` | Query failed | no |
+
+## What it means
+
+The SQL could not be run as written. `cause.message` is the query engine's own message, and for a statement that does not parse `cause.location` gives its `line` and `column`.
+
+## What to do
+
+Correct the SQL at the location given, then run it again.
+
+**Retry as it is?** No. Sending the same request again gives the same answer.
+
+## Example
+
+```json
+{
+  "type": "https://docs.peaka.com/errors/query-failed",
+  "title": "Query failed",
+  "status": 422,
+  "detail": "…",
+  "instance": "/api/v1/…",
+  "code": "QUERY_FAILED",
+  "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "retryable": false
+}
+```

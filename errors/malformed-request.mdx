@@ -1,0 +1,33 @@
+---
+title: MALFORMED_REQUEST
+description: "Malformed request (400)"
+---
+
+| Status | Title | Retryable |
+| --- | --- | --- |
+| `400` | Malformed request | no |
+
+## What it means
+
+The request body could not be read: it is not valid JSON, or a field has the wrong type.
+
+## What to do
+
+Check the body against the endpoint's schema in the API reference.
+
+**Retry as it is?** No. Sending the same request again gives the same answer.
+
+## Example
+
+```json
+{
+  "type": "https://docs.peaka.com/errors/malformed-request",
+  "title": "Malformed request",
+  "status": 400,
+  "detail": "…",
+  "instance": "/api/v1/…",
+  "code": "MALFORMED_REQUEST",
+  "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "retryable": false
+}
+```

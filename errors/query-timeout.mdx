@@ -1,0 +1,42 @@
+---
+title: QUERY_TIMEOUT
+description: "Query timed out (504)"
+---
+
+| Status | Title | Retryable |
+| --- | --- | --- |
+| `504` | Query timed out | yes |
+
+## What it means
+
+The query ran longer than allowed. `params.timeoutSeconds` is the limit.
+
+## What to do
+
+Narrow the query (filters, fewer columns, a cached table), or raise its timeout where the endpoint allows it.
+
+**Retry as it is?** Yes. The same request may succeed later; wait for `retryAfter` seconds when it is given.
+
+## Params
+
+| Key |
+| --- |
+| `timeoutSeconds` |
+
+## Example
+
+```json
+{
+  "type": "https://docs.peaka.com/errors/query-timeout",
+  "title": "Query timed out",
+  "status": 504,
+  "detail": "…",
+  "instance": "/api/v1/…",
+  "code": "QUERY_TIMEOUT",
+  "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "retryable": true,
+  "params": {
+    "timeoutSeconds": "…"
+  }
+}
+```

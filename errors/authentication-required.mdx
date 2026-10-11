@@ -1,0 +1,33 @@
+---
+title: AUTHENTICATION_REQUIRED
+description: "Authentication required (401)"
+---
+
+| Status | Title | Retryable |
+| --- | --- | --- |
+| `401` | Authentication required | no |
+
+## What it means
+
+The request did not say who is asking: it carried no API key and no signed-in session.
+
+## What to do
+
+Send your API key as `Authorization: Bearer <key>`. Keys are created under a project's or the organization's **API keys** settings.
+
+**Retry as it is?** No. Sending the same request again gives the same answer.
+
+## Example
+
+```json
+{
+  "type": "https://docs.peaka.com/errors/authentication-required",
+  "title": "Authentication required",
+  "status": 401,
+  "detail": "…",
+  "instance": "/api/v1/…",
+  "code": "AUTHENTICATION_REQUIRED",
+  "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "retryable": false
+}
+```

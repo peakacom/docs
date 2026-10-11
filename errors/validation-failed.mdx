@@ -1,0 +1,33 @@
+---
+title: VALIDATION_FAILED
+description: "Invalid input (400)"
+---
+
+| Status | Title | Retryable |
+| --- | --- | --- |
+| `400` | Invalid input | no |
+
+## What it means
+
+The request was read, but one or more values are not acceptable. `errors[]` lists each, with a JSON `pointer` to the field and a `code` such as `REQUIRED` or `INVALID`.
+
+## What to do
+
+Correct the fields listed in `errors[]` and send the request again.
+
+**Retry as it is?** No. Sending the same request again gives the same answer.
+
+## Example
+
+```json
+{
+  "type": "https://docs.peaka.com/errors/validation-failed",
+  "title": "Invalid input",
+  "status": 400,
+  "detail": "…",
+  "instance": "/api/v1/…",
+  "code": "VALIDATION_FAILED",
+  "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "retryable": false
+}
+```

@@ -1,0 +1,42 @@
+---
+title: CACHE_FAILED
+description: "Cache run failed (422)"
+---
+
+| Status | Title | Retryable |
+| --- | --- | --- |
+| `422` | Cache run failed | no |
+
+## What it means
+
+Refreshing a table's cache failed. `params.table` names it; `cause` holds the source's error.
+
+## What to do
+
+Check the connection behind the table, then refresh again.
+
+**Retry as it is?** No. Sending the same request again gives the same answer.
+
+## Params
+
+| Key |
+| --- |
+| `table` |
+
+## Example
+
+```json
+{
+  "type": "https://docs.peaka.com/errors/cache-failed",
+  "title": "Cache run failed",
+  "status": 422,
+  "detail": "…",
+  "instance": "/api/v1/…",
+  "code": "CACHE_FAILED",
+  "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "retryable": false,
+  "params": {
+    "table": "…"
+  }
+}
+```

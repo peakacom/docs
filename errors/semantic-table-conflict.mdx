@@ -1,0 +1,42 @@
+---
+title: SEMANTIC_TABLE_CONFLICT
+description: "Semantic table conflict (409)"
+---
+
+| Status | Title | Retryable |
+| --- | --- | --- |
+| `409` | Semantic table conflict | no |
+
+## What it means
+
+A semantic table with this name already exists in the project. `params.table` names it.
+
+## What to do
+
+Choose another name, or update the existing table.
+
+**Retry as it is?** No. Sending the same request again gives the same answer.
+
+## Params
+
+| Key |
+| --- |
+| `table` |
+
+## Example
+
+```json
+{
+  "type": "https://docs.peaka.com/errors/semantic-table-conflict",
+  "title": "Semantic table conflict",
+  "status": 409,
+  "detail": "…",
+  "instance": "/api/v1/…",
+  "code": "SEMANTIC_TABLE_CONFLICT",
+  "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "retryable": false,
+  "params": {
+    "table": "…"
+  }
+}
+```

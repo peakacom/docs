@@ -1,0 +1,33 @@
+---
+title: INTERNAL_ERROR
+description: "Internal error (500)"
+---
+
+| Status | Title | Retryable |
+| --- | --- | --- |
+| `500` | Internal error | no |
+
+## What it means
+
+Something went wrong on Peaka's side. The answer deliberately says nothing more about it.
+
+## What to do
+
+Retry once. If it happens again, contact support and quote the `traceId`; it finds the full record.
+
+**Retry as it is?** No. Sending the same request again gives the same answer.
+
+## Example
+
+```json
+{
+  "type": "https://docs.peaka.com/errors/internal-error",
+  "title": "Internal error",
+  "status": 500,
+  "detail": "…",
+  "instance": "/api/v1/…",
+  "code": "INTERNAL_ERROR",
+  "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "retryable": false
+}
+```

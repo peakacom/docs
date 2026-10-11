@@ -1,0 +1,33 @@
+---
+title: ACCOUNT_NOT_VERIFIED
+description: "Email address not verified (403)"
+---
+
+| Status | Title | Retryable |
+| --- | --- | --- |
+| `403` | Email address not verified | no |
+
+## What it means
+
+The account's email address has not been verified yet.
+
+## What to do
+
+Open the verification link Peaka sent, or request a new one, then retry.
+
+**Retry as it is?** No. Sending the same request again gives the same answer.
+
+## Example
+
+```json
+{
+  "type": "https://docs.peaka.com/errors/account-not-verified",
+  "title": "Email address not verified",
+  "status": 403,
+  "detail": "…",
+  "instance": "/api/v1/…",
+  "code": "ACCOUNT_NOT_VERIFIED",
+  "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "retryable": false
+}
+```
