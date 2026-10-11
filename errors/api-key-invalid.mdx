@@ -9,11 +9,11 @@ description: "API key not valid (401)"
 
 ## What it means
 
-An API key was sent, but it is not one Peaka knows, or the `Authorization` header could not be read.
+An API key was sent, but it cannot be used: Peaka does not know it, it was deleted, deactivated or has expired, or the `Authorization` header could not be read. The answer is the same whatever the reason, so that it does not tell anyone whether a key exists.
 
 ## What to do
 
-Check that the whole key was copied, with no spaces or line breaks, and that it is sent as `Authorization: Bearer <key>`. A key that was deleted stays invalid; create a new one.
+Check that the whole key was copied, with no spaces or line breaks, and that it is sent as `Authorization: Bearer <key>`. Its owner can see under **API keys** whether it was deactivated or has expired, and reactivate it or create a new one.
 
 **Retry as it is?** No. Sending the same request again gives the same answer.
 

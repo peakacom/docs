@@ -32,8 +32,6 @@
               "errors/overview",
               "errors/authentication-required",
               "errors/api-key-invalid",
-              "errors/api-key-expired",
-              "errors/api-key-inactive",
               "errors/session-expired",
               "errors/two-factor-required",
               "errors/impersonation-ended",

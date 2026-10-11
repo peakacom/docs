@@ -1,8 +1,6 @@
 {
   "AUTHENTICATION_REQUIRED": ["The request did not say who is asking: it carried no API key and no signed-in session.", "Send your API key as `Authorization: Bearer <key>`. Keys are created under a project's or the organization's **API keys** settings."],
-  "API_KEY_INVALID": ["An API key was sent, but it is not one Peaka knows, or the `Authorization` header could not be read.", "Check that the whole key was copied, with no spaces or line breaks, and that it is sent as `Authorization: Bearer <key>`. A key that was deleted stays invalid; create a new one."],
-  "API_KEY_EXPIRED": ["The API key is past its expiry date. `params.expiredAt` says when it expired.", "Create a new key, or ask an organization admin to extend this one, then retry with it."],
-  "API_KEY_INACTIVE": ["The API key exists but has been deactivated.", "Reactivate it under **API keys**, or use another key."],
+  "API_KEY_INVALID": ["An API key was sent, but it cannot be used: Peaka does not know it, it was deleted, deactivated or has expired, or the `Authorization` header could not be read. The answer is the same whatever the reason, so that it does not tell anyone whether a key exists.", "Check that the whole key was copied, with no spaces or line breaks, and that it is sent as `Authorization: Bearer <key>`. Its owner can see under **API keys** whether it was deactivated or has expired, and reactivate it or create a new one."],
   "SESSION_EXPIRED": ["The signed-in session has ended.", "Sign in again. Programs should use an API key rather than a session."],
   "TWO_FACTOR_REQUIRED": ["The organization requires two-factor authentication and this session has not completed it.", "Complete the two-factor step in Peaka Studio, then retry."],
   "IMPERSONATION_ENDED": ["The support session that was acting as this user has ended.", "Sign in as yourself again."],
