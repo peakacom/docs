@@ -233,7 +233,15 @@
               "api-reference/data--metadata/generate-semantics-for-the-table",
               "api-reference/data--metadata/update-metadata-ai-usage-per-catalog-level",
               "api-reference/data--metadata/update-metadata-ai-usage-per-schema-level",
-              "api-reference/data--metadata/update-metadata"
+              "api-reference/data--metadata/update-metadata",
+              "api-reference/data--metadata/write-a-catalog-s-description",
+              "api-reference/data--metadata/write-a-schema-s-description",
+              "api-reference/data--metadata/list-collected-table-metadata-one-page",
+              "api-reference/data--metadata/get-editable-table-metadata",
+              "api-reference/data--metadata/list-the-project-s-tables-one-short-line-each",
+              "api-reference/data--metadata/find-relevant-tables-for-a-question-with-bounded-authorized-metadata",
+              "api-reference/data--metadata/get-a-metadata-refresh-operation",
+              "api-reference/data--metadata/read-the-catalog-and-schema-descriptions"
             ]
           },
           {

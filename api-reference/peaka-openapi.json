@@ -1821,7 +1821,7 @@
         }, {
           "name" : "catalogId",
           "in" : "path",
-          "description" : "ID of the catalog",
+          "description" : "The catalog's id, or its name as written in SQL (for example stripe in stripe.payment.charges). The name peaka is two catalogs: with schemaName query or mtquery it is the saved queries, with any other schema the Peaka tables.",
           "required" : true,
           "schema" : {
             "type" : "string"
@@ -1873,7 +1873,7 @@
         }, {
           "name" : "catalogId",
           "in" : "path",
-          "description" : "ID of the catalog",
+          "description" : "The catalog's id, or its name as written in SQL (for example stripe in stripe.payment.charges). The name peaka is two catalogs: with schemaName query or mtquery it is the saved queries, with any other schema the Peaka tables.",
           "required" : true,
           "schema" : {
             "type" : "string"
@@ -1908,7 +1908,7 @@
         }, {
           "name" : "catalogId",
           "in" : "path",
-          "description" : "ID of the catalog",
+          "description" : "The catalog's id, or its name as written in SQL (for example stripe in stripe.payment.charges). The name peaka is two catalogs: with schemaName query or mtquery it is the saved queries, with any other schema the Peaka tables.",
           "required" : true,
           "schema" : {
             "type" : "string"
@@ -1962,7 +1962,7 @@
         }, {
           "name" : "catalogId",
           "in" : "path",
-          "description" : "ID of the catalog",
+          "description" : "The catalog's id, or its name as written in SQL (for example stripe in stripe.payment.charges). The name peaka is two catalogs: with schemaName query or mtquery it is the saved queries, with any other schema the Peaka tables.",
           "required" : true,
           "schema" : {
             "type" : "string"
@@ -2040,7 +2040,7 @@
         }, {
           "name" : "catalogId",
           "in" : "path",
-          "description" : "ID of the catalog",
+          "description" : "The catalog's id, or its name as written in SQL (for example stripe in stripe.payment.charges). The name peaka is two catalogs: with schemaName query or mtquery it is the saved queries, with any other schema the Peaka tables.",
           "required" : true,
           "schema" : {
             "type" : "string"
@@ -2298,7 +2298,7 @@
         }, {
           "name" : "catalogId",
           "in" : "path",
-          "description" : "ID of the catalog",
+          "description" : "The catalog's id, or its name as written in SQL (for example stripe in stripe.payment.charges). The name peaka is two catalogs: with schemaName query or mtquery it is the saved queries, with any other schema the Peaka tables.",
           "required" : true,
           "schema" : {
             "type" : "string"
@@ -2376,7 +2376,7 @@
         }, {
           "name" : "catalogId",
           "in" : "path",
-          "description" : "ID of the catalog",
+          "description" : "The catalog's id, or its name as written in SQL (for example stripe in stripe.payment.charges). The name peaka is two catalogs: with schemaName query or mtquery it is the saved queries, with any other schema the Peaka tables.",
           "required" : true,
           "schema" : {
             "type" : "string"
@@ -2459,7 +2459,7 @@
         }, {
           "name" : "catalogId",
           "in" : "path",
-          "description" : "ID of the catalog",
+          "description" : "The catalog's id, or its name as written in SQL (for example stripe in stripe.payment.charges). The name peaka is two catalogs: with schemaName query or mtquery it is the saved queries, with any other schema the Peaka tables.",
           "required" : true,
           "schema" : {
             "type" : "string"
@@ -3721,7 +3721,7 @@
       "post" : {
         "tags" : [ "Data -- Queries" ],
         "summary" : "Execute Query",
-        "description" : "Executes a query and returns the result. Accepts a query builder object, a query ID, a query name, or a raw SQL statement.\n\nThe **`format`** query parameter controls the shape of the `data` array in the response:\n\n| Value | Description |\n|-------|-------------|\n| `CELL_TYPED` *(default)* | Each cell is an object with `name`, `displayName`, `dataType`, `order`, and `value`. |\n| `SIMPLE` | Each row is a flat JSON object whose keys are the column names. |\n| `COMPACT` | Each row is a plain array of values ordered by column position. |\n",
+        "description" : "Executes a query and returns the result. Accepts a query builder object, a query ID, a query name, or a raw SQL statement.\n\nThe **`format`** query parameter controls the shape of the `data` array in the response:\n\n| Value | Description |\n|-------|-------------|\n| `CELL_TYPED` *(default)* | Each cell is an object with `name`, `displayName`, `dataType`, `order`, and `value`. |\n| `SIMPLE` | Each row is a flat JSON object whose keys are the column names. |\n| `COMPACT` | Each row is a plain array of values ordered by column position. |\n\n\nWhen the statement reads SaaS tables, the answer also has `tables`: each one as catalog.schema.table with `cache` live (read from the source; a live read may stop at the first page of records), ready (from a filled cache), preparing (a cache whose first sync has not finished) or unknown. It is left out when no SaaS table was read.",
         "operationId" : "executeQuery",
         "parameters" : [ {
           "name" : "projectId",
@@ -5905,7 +5905,7 @@
         }, {
           "name" : "catalogId",
           "in" : "path",
-          "description" : "ID of the Catalog",
+          "description" : "The catalog's id, or its name as written in SQL (for example stripe in stripe.payment.charges). The name peaka is two catalogs: with schemaName query or mtquery it is the saved queries, with any other schema the Peaka tables.",
           "required" : true,
           "schema" : {
             "type" : "string"
@@ -6201,7 +6201,7 @@
         }, {
           "name" : "catalogId",
           "in" : "path",
-          "description" : "ID of the catalog",
+          "description" : "The catalog's id, or its name as written in SQL (for example stripe in stripe.payment.charges). The name peaka is two catalogs: with schemaName query or mtquery it is the saved queries, with any other schema the Peaka tables.",
           "required" : true,
           "schema" : {
             "type" : "string"
@@ -6262,7 +6262,7 @@
         }, {
           "name" : "catalogId",
           "in" : "path",
-          "description" : "ID of the catalog",
+          "description" : "The catalog's id, or its name as written in SQL (for example stripe in stripe.payment.charges). The name peaka is two catalogs: with schemaName query or mtquery it is the saved queries, with any other schema the Peaka tables.",
           "required" : true,
           "schema" : {
             "type" : "string"
@@ -6372,7 +6372,7 @@
         }, {
           "name" : "catalogId",
           "in" : "path",
-          "description" : "ID of the catalog",
+          "description" : "The catalog's id, or its name as written in SQL (for example stripe in stripe.payment.charges). The name peaka is two catalogs: with schemaName query or mtquery it is the saved queries, with any other schema the Peaka tables.",
           "required" : true,
           "schema" : {
             "type" : "string"
@@ -6664,6 +6664,7 @@
       "get" : {
         "tags" : [ "Data -- Metadata" ],
         "summary" : "Get Project Metadata",
+        "description" : "format=compact returns { catalogs: [...], schemas: [...], tables: [...] }: the catalogs and schemas of the tables in scope with their descriptions, then the tables with names, types, descriptions, keys, values and relations only; format=ddl returns the same as comment lines and CREATE TABLE text. levels=catalogs,schemas,tables picks the parts (any of them, all three by default). include=samples adds sample values (distinct, without nulls) to either format. Without format the stored metadata is returned as before. table=catalog.schema.table (by catalog query name, one parameter a table, at most 20) returns only those tables, in place of catalogId/schemaName; a table that is not found is refused by name.",
         "operationId" : "getProjectMetadata",
         "parameters" : [ {
           "name" : "projectId",
@@ -6678,13 +6679,55 @@
           "required" : false,
           "schema" : {
             "type" : "string"
-          }
+          },
+          "description" : "The catalog's id, or its name as written in SQL (for example stripe in stripe.payment.charges). The name peaka is two catalogs: with schemaName query or mtquery it is the saved queries, with any other schema the Peaka tables."
         }, {
           "name" : "schemaName",
           "in" : "query",
           "required" : false,
           "schema" : {
             "type" : "string"
+          }
+        }, {
+          "name" : "format",
+          "in" : "query",
+          "description" : "compact or ddl",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "include",
+          "in" : "query",
+          "description" : "samples",
+          "required" : false,
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        }, {
+          "name" : "levels",
+          "in" : "query",
+          "description" : "catalogs, schemas, tables (any of them; all three by default; needs format)",
+          "required" : false,
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        }, {
+          "name" : "table",
+          "in" : "query",
+          "description" : "catalog.schema.table, repeated for several tables",
+          "required" : false,
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
           }
         } ],
         "responses" : {
@@ -6725,7 +6768,8 @@
           "required" : true,
           "schema" : {
             "type" : "string"
-          }
+          },
+          "description" : "The catalog's id, or its name as written in SQL (for example stripe in stripe.payment.charges). The name peaka is two catalogs: with schemaName query or mtquery it is the saved queries, with any other schema the Peaka tables."
         }, {
           "name" : "schemaName",
           "in" : "path",
@@ -6794,7 +6838,8 @@
           "required" : true,
           "schema" : {
             "type" : "string"
-          }
+          },
+          "description" : "The catalog's id, or its name as written in SQL (for example stripe in stripe.payment.charges). The name peaka is two catalogs: with schemaName query or mtquery it is the saved queries, with any other schema the Peaka tables."
         }, {
           "name" : "schemaName",
           "in" : "path",
@@ -7082,6 +7127,7 @@
       "post" : {
         "tags" : [ "Data -- Metadata" ],
         "summary" : "Refresh Project Metadata",
+        "description" : "Re-reads the source: the whole project, one catalog (catalogId), one schema (schemaName, needs catalogId) or one table (tableName, needs schemaName). A field not listed is refused with 400 VALIDATION_FAILED.",
         "operationId" : "refreshMetadata",
         "parameters" : [ {
           "name" : "projectId",
@@ -7242,7 +7288,8 @@
           "required" : true,
           "schema" : {
             "type" : "string"
-          }
+          },
+          "description" : "The catalog's id, or its name as written in SQL (for example stripe in stripe.payment.charges). The name peaka is two catalogs: with schemaName query or mtquery it is the saved queries, with any other schema the Peaka tables."
         } ],
         "responses" : {
           "200" : {
@@ -7285,7 +7332,8 @@
           "required" : true,
           "schema" : {
             "type" : "string"
-          }
+          },
+          "description" : "The catalog's id, or its name as written in SQL (for example stripe in stripe.payment.charges). The name peaka is two catalogs: with schemaName query or mtquery it is the saved queries, with any other schema the Peaka tables."
         } ],
         "responses" : {
           "200" : {
@@ -7325,7 +7373,8 @@
           "required" : true,
           "schema" : {
             "type" : "string"
-          }
+          },
+          "description" : "The catalog's id, or its name as written in SQL (for example stripe in stripe.payment.charges). The name peaka is two catalogs: with schemaName query or mtquery it is the saved queries, with any other schema the Peaka tables."
         }, {
           "name" : "schemaName",
           "in" : "path",
@@ -7396,7 +7445,8 @@
           "required" : true,
           "schema" : {
             "type" : "string"
-          }
+          },
+          "description" : "The catalog's id, or its name as written in SQL (for example stripe in stripe.payment.charges). The name peaka is two catalogs: with schemaName query or mtquery it is the saved queries, with any other schema the Peaka tables."
         }, {
           "name" : "schemaName",
           "in" : "path",
@@ -7465,7 +7515,8 @@
           "required" : true,
           "schema" : {
             "type" : "string"
-          }
+          },
+          "description" : "The catalog's id, or its name as written in SQL (for example stripe in stripe.payment.charges). The name peaka is two catalogs: with schemaName query or mtquery it is the saved queries, with any other schema the Peaka tables."
         }, {
           "name" : "schemaName",
           "in" : "path",
@@ -7526,7 +7577,8 @@
           "required" : true,
           "schema" : {
             "type" : "string"
-          }
+          },
+          "description" : "The catalog's id, or its name as written in SQL (for example stripe in stripe.payment.charges). The name peaka is two catalogs: with schemaName query or mtquery it is the saved queries, with any other schema the Peaka tables."
         }, {
           "name" : "schemaName",
           "in" : "path",
@@ -7590,7 +7642,8 @@
           "required" : true,
           "schema" : {
             "type" : "string"
-          }
+          },
+          "description" : "The catalog's id, or its name as written in SQL (for example stripe in stripe.payment.charges). The name peaka is two catalogs: with schemaName query or mtquery it is the saved queries, with any other schema the Peaka tables."
         } ],
         "requestBody" : {
           "content" : {
@@ -7640,7 +7693,8 @@
           "required" : true,
           "schema" : {
             "type" : "string"
-          }
+          },
+          "description" : "The catalog's id, or its name as written in SQL (for example stripe in stripe.payment.charges). The name peaka is two catalogs: with schemaName query or mtquery it is the saved queries, with any other schema the Peaka tables."
         }, {
           "name" : "schemaName",
           "in" : "path",
@@ -7697,7 +7751,8 @@
           "required" : true,
           "schema" : {
             "type" : "string"
-          }
+          },
+          "description" : "The catalog's id, or its name as written in SQL (for example stripe in stripe.payment.charges). The name peaka is two catalogs: with schemaName query or mtquery it is the saved queries, with any other schema the Peaka tables."
         }, {
           "name" : "schemaName",
           "in" : "path",
@@ -8243,6 +8298,413 @@
           "content" : "<span style={{display: \"flex\", gap: \"10px\", flexDirection: \"row\", alignItems: \"center\"}}>\n    <img src=\"https://cdn.peaka.com/badges/partner-api-key-badge.png\"/>\n    <img src=\"https://cdn.peaka.com/badges/project-api-key-badge.png\"/>\n</span>\n"
         }
       }
+    },
+    "/metadata/{projectId}/descriptions/{catalogId}" : {
+      "put" : {
+        "tags" : [ "Data -- Metadata" ],
+        "summary" : "Write a catalog's description",
+        "description" : "Shown above the catalog's tables in table-list. Only the project that owns the catalog writes it.",
+        "operationId" : "updateCatalogDescription",
+        "parameters" : [ {
+          "name" : "projectId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "catalogId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          },
+          "description" : "The catalog's id, or its name as written in SQL (for example stripe in stripe.payment.charges). The name peaka is two catalogs: with schemaName query or mtquery it is the saved queries, with any other schema the Peaka tables."
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/MetadataScopeDescriptionRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "object",
+                  "additionalProperties" : {
+                    "type" : "object"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-mint" : {
+          "content" : "<span style={{display: \"flex\", gap: \"10px\", flexDirection: \"row\", alignItems: \"center\"}}>\n    <img src=\"https://cdn.peaka.com/badges/partner-api-key-badge.png\"/>\n    <img src=\"https://cdn.peaka.com/badges/project-api-key-badge.png\"/>\n</span>\n"
+        }
+      }
+    },
+    "/metadata/{projectId}/descriptions/{catalogId}/{schemaName}" : {
+      "put" : {
+        "tags" : [ "Data -- Metadata" ],
+        "summary" : "Write a schema's description",
+        "description" : "Shown above the schema's tables in table-list. Only the project that owns the catalog writes it.",
+        "operationId" : "updateSchemaDescription",
+        "parameters" : [ {
+          "name" : "projectId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "catalogId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          },
+          "description" : "The catalog's id, or its name as written in SQL (for example stripe in stripe.payment.charges). The name peaka is two catalogs: with schemaName query or mtquery it is the saved queries, with any other schema the Peaka tables."
+        }, {
+          "name" : "schemaName",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/MetadataScopeDescriptionRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "object",
+                  "additionalProperties" : {
+                    "type" : "object"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-mint" : {
+          "content" : "<span style={{display: \"flex\", gap: \"10px\", flexDirection: \"row\", alignItems: \"center\"}}>\n    <img src=\"https://cdn.peaka.com/badges/partner-api-key-badge.png\"/>\n    <img src=\"https://cdn.peaka.com/badges/project-api-key-badge.png\"/>\n</span>\n"
+        }
+      }
+    },
+    "/metadata/{projectId}/tables" : {
+      "get" : {
+        "tags" : [ "Data -- Metadata" ],
+        "summary" : "List collected table metadata (one page)",
+        "description" : "Management summaries, including AI-excluded tables. Limit 1–50, default 20. Continue with nextCursor and unchanged filters. Cursors expire after 15 minutes. Not a source inventory or consistent snapshot.",
+        "operationId" : "listTableMetadata",
+        "parameters" : [ {
+          "name" : "projectId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "catalogId",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          },
+          "description" : "The catalog's id, or its name as written in SQL (for example stripe in stripe.payment.charges). The name peaka is two catalogs: with schemaName query or mtquery it is the saved queries, with any other schema the Peaka tables."
+        }, {
+          "name" : "schemaName",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "cursor",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "limit",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MetadataPage"
+                }
+              }
+            }
+          }
+        },
+        "x-mint" : {
+          "content" : "<span style={{display: \"flex\", gap: \"10px\", flexDirection: \"row\", alignItems: \"center\"}}>\n    <img src=\"https://cdn.peaka.com/badges/partner-api-key-badge.png\"/>\n    <img src=\"https://cdn.peaka.com/badges/project-api-key-badge.png\"/>\n</span>\n"
+        }
+      }
+    },
+    "/metadata/{projectId}/tables/{catalogId}/{schemaName}/{tableName}" : {
+      "get" : {
+        "tags" : [ "Data -- Metadata" ],
+        "summary" : "Get editable table metadata",
+        "operationId" : "getTableMetadata",
+        "parameters" : [ {
+          "name" : "projectId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "catalogId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          },
+          "description" : "The catalog's id, or its name as written in SQL (for example stripe in stripe.payment.charges). The name peaka is two catalogs: with schemaName query or mtquery it is the saved queries, with any other schema the Peaka tables."
+        }, {
+          "name" : "schemaName",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "tableName",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "object",
+                  "additionalProperties" : {
+                    "type" : "object"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-mint" : {
+          "content" : "<span style={{display: \"flex\", gap: \"10px\", flexDirection: \"row\", alignItems: \"center\"}}>\n    <img src=\"https://cdn.peaka.com/badges/partner-api-key-badge.png\"/>\n    <img src=\"https://cdn.peaka.com/badges/project-api-key-badge.png\"/>\n</span>\n"
+        }
+      }
+    },
+    "/metadata/{projectId}/table-list" : {
+      "get" : {
+        "tags" : [ "Data -- Metadata" ],
+        "summary" : "List the project's tables, one short line each",
+        "description" : "Each table used with AI that the caller can see: its name, the first sentence of its description, up to 12 column names, the tables it joins and its cache state, for choosing the tables a question needs before reading their columns (GET /metadata/{projectId}?table=...). The list is whole or not at all: over 400 tables or its token budget, status is too_large and the scope's schemas come back with their table counts; list one schema with catalogId and schemaName, or use relevant-tables.",
+        "operationId" : "tableList",
+        "parameters" : [ {
+          "name" : "projectId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "catalogId",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          },
+          "description" : "The catalog's id, or its name as written in SQL (for example stripe in stripe.payment.charges). The name peaka is two catalogs: with schemaName query or mtquery it is the saved queries, with any other schema the Peaka tables."
+        }, {
+          "name" : "schemaName",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "object",
+                  "additionalProperties" : {
+                    "type" : "object"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-mint" : {
+          "content" : "<span style={{display: \"flex\", gap: \"10px\", flexDirection: \"row\", alignItems: \"center\"}}>\n    <img src=\"https://cdn.peaka.com/badges/partner-api-key-badge.png\"/>\n    <img src=\"https://cdn.peaka.com/badges/project-api-key-badge.png\"/>\n</span>\n"
+        }
+      }
+    },
+    "/metadata/{projectId}/relevant-tables" : {
+      "get" : {
+        "tags" : [ "Data -- Metadata" ],
+        "summary" : "Find relevant tables for a question with bounded, authorized metadata.",
+        "operationId" : "relevantTables",
+        "parameters" : [ {
+          "name" : "projectId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "question",
+          "in" : "query",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "limit",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32",
+            "default" : 5
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "object",
+                  "additionalProperties" : {
+                    "type" : "object"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-mint" : {
+          "content" : "<span style={{display: \"flex\", gap: \"10px\", flexDirection: \"row\", alignItems: \"center\"}}>\n    <img src=\"https://cdn.peaka.com/badges/partner-api-key-badge.png\"/>\n    <img src=\"https://cdn.peaka.com/badges/project-api-key-badge.png\"/>\n</span>\n"
+        }
+      }
+    },
+    "/metadata/{projectId}/operations/{runId}" : {
+      "get" : {
+        "tags" : [ "Data -- Metadata" ],
+        "summary" : "Get a metadata refresh operation",
+        "operationId" : "getMetadataOperation",
+        "parameters" : [ {
+          "name" : "projectId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "runId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "object",
+                  "additionalProperties" : {
+                    "type" : "object"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-mint" : {
+          "content" : "<span style={{display: \"flex\", gap: \"10px\", flexDirection: \"row\", alignItems: \"center\"}}>\n    <img src=\"https://cdn.peaka.com/badges/partner-api-key-badge.png\"/>\n    <img src=\"https://cdn.peaka.com/badges/project-api-key-badge.png\"/>\n</span>\n"
+        }
+      }
+    },
+    "/metadata/{projectId}/descriptions" : {
+      "get" : {
+        "tags" : [ "Data -- Metadata" ],
+        "summary" : "Read the catalog and schema descriptions",
+        "description" : "The descriptions written in Peaka for the project's catalogs and their schemas, with each one's version for PUT. A catalog shared into the project is described by the project that owns it: editable is false there. catalogId narrows the answer to one catalog.",
+        "operationId" : "scopeDescriptions",
+        "parameters" : [ {
+          "name" : "projectId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "catalogId",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          },
+          "description" : "The catalog's id, or its name as written in SQL (for example stripe in stripe.payment.charges). The name peaka is two catalogs: with schemaName query or mtquery it is the saved queries, with any other schema the Peaka tables."
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "object",
+                  "additionalProperties" : {
+                    "type" : "object"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-mint" : {
+          "content" : "<span style={{display: \"flex\", gap: \"10px\", flexDirection: \"row\", alignItems: \"center\"}}>\n    <img src=\"https://cdn.peaka.com/badges/partner-api-key-badge.png\"/>\n    <img src=\"https://cdn.peaka.com/badges/project-api-key-badge.png\"/>\n</span>\n"
+        }
+      }
     }
   },
   "components" : {
@@ -8355,6 +8817,9 @@
         "properties" : {
           "useWithAI" : {
             "type" : "boolean"
+          },
+          "setting" : {
+            "type" : "string"
           }
         }
       },
@@ -8434,6 +8899,14 @@
           },
           "useWithAI" : {
             "type" : "boolean"
+          },
+          "version" : {
+            "type" : "integer",
+            "description" : "Optional optimistic concurrency token; absent preserves the legacy write contract.",
+            "format" : "int64"
+          },
+          "useWithAISetting" : {
+            "type" : "string"
           }
         }
       },
@@ -8967,6 +9440,14 @@
         "properties" : {
           "catalogId" : {
             "type" : "string"
+          },
+          "schemaName" : {
+            "type" : "string",
+            "description" : "Refresh one schema of the catalog (catalogId required); search-service refreshes only that scope."
+          },
+          "tableName" : {
+            "type" : "string",
+            "description" : "Refresh one table of the schema (schemaName required)."
           },
           "callbackURL" : {
             "type" : "string"
@@ -10198,6 +10679,83 @@
           }
         },
         "description" : "Represents a configuration field for a connection."
+      },
+      "MetadataScopeDescriptionRequest" : {
+        "type" : "object",
+        "properties" : {
+          "description" : {
+            "type" : "string",
+            "description" : "The description, up to 2,000 characters. Empty removes it."
+          },
+          "version" : {
+            "type" : "integer",
+            "description" : "The version read with GET .../descriptions; a newer write in between answers 409 CONFLICT with the current text. 0 when there was none. Omit to write regardless.",
+            "format" : "int32"
+          }
+        }
+      },
+      "MetadataPage" : {
+        "type" : "object",
+        "properties" : {
+          "items" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/TableSummary"
+            }
+          },
+          "nextCursor" : {
+            "type" : "string"
+          },
+          "hasMore" : {
+            "type" : "boolean"
+          },
+          "completeness" : {
+            "type" : "string"
+          },
+          "snapshot" : {
+            "type" : "boolean"
+          }
+        },
+        "description" : "One page of authorized collected metadata summaries; no full-inventory guarantee."
+      },
+      "TableSummary" : {
+        "type" : "object",
+        "properties" : {
+          "projectId" : {
+            "type" : "string"
+          },
+          "catalogId" : {
+            "type" : "string"
+          },
+          "schemaName" : {
+            "type" : "string"
+          },
+          "tableName" : {
+            "type" : "string"
+          },
+          "catalogQueryName" : {
+            "type" : "string"
+          },
+          "tableDescription" : {
+            "type" : "string"
+          },
+          "descriptionTruncated" : {
+            "type" : "boolean"
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "useWithAI" : {
+            "type" : "boolean"
+          },
+          "useWithAISetting" : {
+            "type" : "string"
+          },
+          "metadataAvailable" : {
+            "type" : "boolean"
+          }
+        }
       }
     },
     "securitySchemes" : {
