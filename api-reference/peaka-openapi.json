@@ -5726,7 +5726,7 @@
         }, {
           "name" : "catalogId",
           "in" : "path",
-          "description" : "The unique identifier of the catalog (data source connection) to filter caches by",
+          "description" : "The catalog's id, or its name as written in SQL (for example stripe in stripe.payment.charges). The name peaka is two catalogs and is refused here: use the schema route.",
           "required" : true,
           "schema" : {
             "type" : "string"
@@ -5771,7 +5771,7 @@
         }, {
           "name" : "catalogId",
           "in" : "path",
-          "description" : "The unique identifier of the catalog (data source connection) that owns the schema",
+          "description" : "The catalog's id, or its name as written in SQL (for example stripe in stripe.payment.charges). The name peaka is two catalogs: with schema query or mtquery it is the saved queries, with any other schema the Peaka tables.",
           "required" : true,
           "schema" : {
             "type" : "string"
@@ -10037,7 +10037,7 @@
         "properties" : {
           "catalogId" : {
             "type" : "string",
-            "description" : "The ID of the catalog for the cache request."
+            "description" : "The catalog's id, or its name as written in SQL (for example stripe in stripe.payment.charges). The name peaka is two catalogs: with schemaName query or mtquery it is the saved queries, with any other schema the Peaka tables."
           },
           "schemaName" : {
             "type" : "string",
