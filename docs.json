@@ -423,6 +423,94 @@
     {
       "source": "/how-to-guides/:slug*",
       "destination": "https://www.peaka.com/docs/cookbook/:slug*"
+    },
+    {
+      "source": "/api-reference/data--query-folders/addremove-query-infrom-folder",
+      "destination": "/api-reference/data--query-folders/addremove-queries-infrom-folder"
+    },
+    {
+      "source": "/api-reference/data--query-folders/create-query-folder-at-root",
+      "destination": "/api-reference/data--query-folders/create-query-folder"
+    },
+    {
+      "source": "/api-reference/data--query-folders/create-query-folder-with-folder-id",
+      "destination": "/api-reference/data--query-folders/create-query-folder-under-parent"
+    },
+    {
+      "source": "/api-reference/data--query-folders/delete-query-folder-with-folder-id",
+      "destination": "/api-reference/data--query-folders/delete-query-folder"
+    },
+    {
+      "source": "/guides/:slug*",
+      "destination": "https://www.peaka.com/guides/:slug*"
+    },
+    {
+      "source": "/docs/api-reference",
+      "destination": "/api-reference/introduction"
+    },
+    {
+      "source": "/docs/api-reference/:slug*",
+      "destination": "/api-reference/:slug*"
+    },
+    {
+      "source": "/docs",
+      "destination": "https://www.peaka.com/docs/"
+    },
+    {
+      "source": "/docs/mcp/:slug*",
+      "destination": "https://www.peaka.com/docs/mcp/:slug*"
+    },
+    {
+      "source": "/docs/sql/:slug*",
+      "destination": "https://www.peaka.com/docs/sql/:slug*"
+    },
+    {
+      "source": "/docs/integrations/:slug*",
+      "destination": "https://www.peaka.com/docs/integrations/:slug*"
+    },
+    {
+      "source": "/docs/cookbook/:slug*",
+      "destination": "https://www.peaka.com/docs/cookbook/:slug*"
+    },
+    {
+      "source": "/docs/connecting-your-data/:slug*",
+      "destination": "https://www.peaka.com/docs/connecting-your-data/:slug*"
+    },
+    {
+      "source": "/docs/flows/:slug*",
+      "destination": "https://www.peaka.com/docs/flows/:slug*"
+    },
+    {
+      "source": "/docs/project-operations/:slug*",
+      "destination": "https://www.peaka.com/docs/project-operations/:slug*"
+    },
+    {
+      "source": "/docs/organization-operations/:slug*",
+      "destination": "https://www.peaka.com/docs/organization-operations/:slug*"
+    },
+    {
+      "source": "/docs/embedded-peaka/:slug*",
+      "destination": "https://www.peaka.com/docs/embedded-peaka/:slug*"
+    },
+    {
+      "source": "/docs/bi-tools/:slug*",
+      "destination": "https://www.peaka.com/docs/bi-tools/:slug*"
+    },
+    {
+      "source": "/docs/db-drivers/:slug*",
+      "destination": "https://www.peaka.com/docs/db-drivers/:slug*"
+    },
+    {
+      "source": "/docs/jexl/:slug*",
+      "destination": "https://www.peaka.com/docs/jexl/:slug*"
+    },
+    {
+      "source": "/docs/ai-setup/:slug*",
+      "destination": "https://www.peaka.com/docs/ai-setup/:slug*"
+    },
+    {
+      "source": "/docs/cdc-setup/:slug*",
+      "destination": "https://www.peaka.com/docs/cdc-setup/:slug*"
     }
   ]
 }
