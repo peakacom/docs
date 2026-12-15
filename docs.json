@@ -441,6 +441,26 @@
       "destination": "/api-reference/data--query-folders/delete-query-folder"
     },
     {
+      "source": "/api-reference/data->-catalogs/list-tables",
+      "destination": "/api-reference/data--catalogs/list-tables"
+    },
+    {
+      "source": "/api-reference/data->-internal-tables/create-table",
+      "destination": "/api-reference/data--internal-tables/create-table"
+    },
+    {
+      "source": "/api-reference/data->-queries/create-query",
+      "destination": "/api-reference/data--queries/create-query"
+    },
+    {
+      "source": "/api-reference/projects->-api-key/delete-api-key",
+      "destination": "/api-reference/projects--api-key/delete-api-key"
+    },
+    {
+      "source": "/api-reference/data->-internal-tables/list-tables",
+      "destination": "/api-reference/data--internal-tables/list-tables"
+    },
+    {
       "source": "/guides/:slug*",
       "destination": "https://www.peaka.com/guides/:slug*"
     },
